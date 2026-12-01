@@ -10,9 +10,11 @@ const variants = [
     ['duotone', 'duotone', 'Duotone'],
     ['fill', 'fill', 'Fill'],
     ['', 'rounded', ''],
+    ['two-tone', 'twotone', 'Twotone'],
     ['sharp', 'sharp', 'Sharp'],
     ['sharp/duotone', 'sharp-duotone', 'SharpDuotone'],
     ['sharp/fill', 'sharp-fill', 'SharpFill'],
+    ['sharp/two-tone', 'sharp-twotone', 'SharpTwotone'],
 ];
 
 const icons = new Map();
