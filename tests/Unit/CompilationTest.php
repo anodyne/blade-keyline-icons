@@ -25,7 +25,11 @@ it('rebuilds optimized artifacts reproducibly and removes only stale SVGs', func
         $build->mustRun();
 
         expect(file_exists($temporary.'/resources/svg/stale-rounded.svg'))->toBeFalse()
-            ->and(file_get_contents($temporary.'/resources/svg/keep.txt'))->toBe('keep me');
+            ->and(file_get_contents($temporary.'/resources/svg/keep.txt'))->toBe('keep me')
+            ->and(file_exists($temporary.'/resources/svg/abacus-rounded.svg'))->toBeTrue()
+            ->and(file_exists($temporary.'/resources/svg/abacus-icon-rounded.svg'))->toBeFalse()
+            ->and(file_exists($temporary.'/resources/svg/rocket-fast-rounded.svg'))->toBeTrue()
+            ->and(file_exists($temporary.'/resources/svg/rocket2-rounded.svg'))->toBeFalse();
         $generated = glob($temporary.'/resources/svg/*.svg');
         $committed = glob($root.'/resources/svg/*.svg');
         expect(array_map('basename', $generated))->toBe(array_map('basename', $committed));

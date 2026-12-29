@@ -19,15 +19,25 @@ const variants = [
 
 const icons = new Map();
 const cases = new Map();
+let canonicalNames;
 let rawBytes = 0;
 let optimizedBytes = 0;
 
-// Render the package's public exports, which resolve to the dist modules.
+// The React package exposes each drawing under its own name and compatibility aliases.
 // Finish rendering and validation before touching the previous build.
 for (const [entry, suffix, caseSuffix] of variants) {
     const components = await import(`@keyline-icons/react${entry ? `/${entry}` : ''}`);
-    const names = Object.keys(components).sort();
-    if (names.length === 0) throw new Error(`No icons found for ${suffix}`);
+    const exports = Object.entries(components);
+    const names = exports.filter(([name, component]) => component.displayName === name)
+        .map(([name]) => name)
+        .sort();
+    if (names.length === 0 || names.length !== new Set(Object.values(components)).size) {
+        throw new Error(`Could not identify every canonical icon for ${suffix}`);
+    }
+    canonicalNames ??= names;
+    if (names.length !== canonicalNames.length || names.some((name, index) => name !== canonicalNames[index])) {
+        throw new Error(`Icon coverage differs for ${suffix}`);
+    }
 
     for (const name of names) {
         const slug = name
